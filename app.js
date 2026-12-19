@@ -395,18 +395,7 @@ window.addEventListener("scroll", () => {
   document.getElementById("reading-progress").style.width = `${pct}%`;
 });
 
-// Admin Mode
-const adminModal = document.getElementById("admin-modal");
-function openEditor(id = null) {
-  const essay = id ? essaysData.find(e => e.id === id) : null;
-  document.getElementById("edit-id").value = essay ? essay.id : "";
-  document.getElementById("edit-title").value = essay ? essay.title : "";
-  document.getElementById("edit-category").value = essay ? essay.category : "Philosophy";
-  document.getElementById("edit-lang").value = essay ? essay.lang : "en";
-  document.getElementById("edit-excerpt").value = essay ? essay.excerpt : "";
-  document.getElementById("edit-body").value = essay ? essay.body.join("\n\n") : "";
-  adminModal.classList.remove("hidden");
-}
+// Admin Mode (uses writer.html)
 document.getElementById("admin-toggle").addEventListener("click", () => {
   if (isAdmin) {
     isAdmin = false;
@@ -422,31 +411,6 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
     localStorage.setItem("nihrantz_admin", "true");
     renderEssays();
   } else if (pass !== null) alert("Incorrect passphrase.");
-});
-document.getElementById("admin-close").addEventListener("click", () => adminModal.classList.add("hidden"));
-document.getElementById("admin-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const idVal = document.getElementById("edit-id").value;
-  const item = {
-    id: idVal ? Number(idVal) : Date.now(),
-    title: document.getElementById("edit-title").value.trim(),
-    category: document.getElementById("edit-category").value,
-    lang: document.getElementById("edit-lang").value,
-    date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
-    excerpt: document.getElementById("edit-excerpt").value.trim(),
-    body: document.getElementById("edit-body").value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
-  };
-  essaysData = idVal ? essaysData.map(x => x.id === item.id ? item : x) : [item, ...essaysData];
-  localStorage.setItem("nihrantz_essays", JSON.stringify(essaysData));
-  adminModal.classList.add("hidden");
-  renderEssays();
-});
-document.getElementById("admin-export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(essaysData, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "essays.json";
-  a.click();
 });
 
 updateBookmarkBadge();
