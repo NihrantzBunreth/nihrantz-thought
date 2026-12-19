@@ -416,16 +416,14 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
 updateBookmarkBadge();
 renderEssays();
 
-// Sync essays.json from raw.githubusercontent.com (instant, no GitHub Pages rebuild delay)
-if (!localStorage.getItem("nihrantz_essays")) {
-  fetch("https://raw.githubusercontent.com/NihrantzBunreth/nihrantz-thought/main/essays.json?t=" + Date.now())
-    .then(r => r.ok ? r.json() : fetch("essays.json?t=" + Date.now()).then(r2 => r2.ok ? r2.json() : null))
-    .then(data => {
-      if (Array.isArray(data) && data.length) {
-        essaysData = data;
-        localStorage.setItem("nihrantz_essays", JSON.stringify(essaysData));
-        renderEssays();
-      }
-    })
-    .catch(() => {});
-}
+// Always sync latest essays.json from raw.githubusercontent.com for all visitors
+fetch("https://raw.githubusercontent.com/NihrantzBunreth/nihrantz-thought/main/essays.json?t=" + Date.now())
+  .then(r => r.ok ? r.json() : fetch("essays.json?t=" + Date.now()).then(r2 => r2.ok ? r2.json() : null))
+  .then(data => {
+    if (Array.isArray(data) && data.length) {
+      essaysData = data;
+      localStorage.setItem("nihrantz_essays", JSON.stringify(essaysData));
+      renderEssays();
+    }
+  })
+  .catch(() => {});
