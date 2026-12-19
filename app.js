@@ -415,3 +415,15 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
 
 updateBookmarkBadge();
 renderEssays();
+
+// Sync latest essays.json from GitHub Pages
+fetch("essays.json?t=" + Date.now())
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (Array.isArray(data) && data.length) {
+      essaysData = data;
+      localStorage.setItem("nihrantz_essays", JSON.stringify(essaysData));
+      renderEssays();
+    }
+  })
+  .catch(() => {});
