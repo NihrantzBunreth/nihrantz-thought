@@ -1,25 +1,27 @@
 :root {
-  --bg-primary: #F9F6F0;
-  --bg-surface: #F3EFE6;
-  --ink-primary: #1C1B18;
-  --ink-secondary: #5A554C;
-  --accent-bronze: #8B6F47;
-  --hairline: rgba(139, 111, 71, 0.28);
-  --header-bg: rgba(249, 246, 240, 0.92);
+  --bg-primary: #F7F5F0;
+  --bg-surface: rgba(240, 236, 227, 0.72);
+  --ink-primary: #141311;
+  --ink-secondary: #4E4A43;
+  --accent-bronze: #2C3E50;
+  --accent-wash: #8B6F47;
+  --hairline: rgba(20, 19, 17, 0.14);
+  --header-bg: rgba(247, 245, 240, 0.9);
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Lora', Georgia, serif;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --transition: 0.25s ease;
+  --transition: 0.3s ease;
 }
 
 [data-theme="dark"] {
-  --bg-primary: #191714;
-  --bg-surface: #221F1B;
-  --ink-primary: #EAE3D5;
-  --ink-secondary: #A69D8E;
+  --bg-primary: #121110;
+  --bg-surface: rgba(28, 26, 24, 0.85);
+  --ink-primary: #EAE5DC;
+  --ink-secondary: #A39B8F;
   --accent-bronze: #C2A273;
-  --hairline: rgba(194, 162, 115, 0.22);
-  --header-bg: rgba(25, 23, 20, 0.92);
+  --accent-wash: #7D91A1;
+  --hairline: rgba(234, 229, 220, 0.14);
+  --header-bg: rgba(18, 17, 16, 0.92);
 }
 
 *, *::before, *::after {
@@ -35,6 +37,11 @@ html {
 
 body {
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(44, 62, 80, 0.055), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 25%, rgba(139, 111, 71, 0.05), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 85%, rgba(20, 19, 17, 0.035), transparent 75%);
+  background-attachment: fixed;
   color: var(--ink-primary);
   font-family: var(--font-body);
   line-height: 1.8;
