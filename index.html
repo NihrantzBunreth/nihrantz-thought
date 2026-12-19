@@ -117,9 +117,49 @@
         <a href="#essays">Archive</a>
         <a href="#about">About</a>
         <a href="https://nihrantz.wordpress.com" target="_blank" rel="noopener noreferrer">@nihrantz</a>
+        <button type="button" id="admin-toggle" class="admin-link-btn">Admin</button>
       </div>
     </div>
   </footer>
+
+  <!-- Admin Editor Modal -->
+  <div id="admin-modal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h2 id="admin-modal-title" class="admin-modal-title">Write / Edit Essay</h2>
+        <button type="button" id="admin-close" class="back-btn">✕ Close</button>
+      </div>
+      <form id="admin-form" class="admin-form">
+        <input type="hidden" id="edit-id" />
+        <label>Title
+          <input type="text" id="edit-title" required placeholder="Essay title..." />
+        </label>
+        <div class="admin-row">
+          <label>Category
+            <select id="edit-category">
+              <option value="Philosophy">Philosophy</option>
+              <option value="Society & Culture">Society &amp; Culture</option>
+              <option value="Literature">Literature</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+          <label>Read Time
+            <input type="text" id="edit-readtime" value="5 min read" required />
+          </label>
+        </div>
+        <label>Excerpt
+          <textarea id="edit-excerpt" rows="2" required placeholder="Brief 1-2 sentence summary..."></textarea>
+        </label>
+        <label>Body (separate paragraphs with a blank line)
+          <textarea id="edit-body" rows="8" required placeholder="Write your essay here..."></textarea>
+        </label>
+        <div class="admin-actions">
+          <button type="submit" class="btn-primary">Publish Essay</button>
+          <button type="button" id="admin-export" class="btn-secondary">Export JSON</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
