@@ -1,16 +1,5 @@
 [
   {
-    "id": 1797656343168,
-    "lang": "en",
-    "category": "Philosophy",
-    "title": "Is it live",
-    "date": "December 19, 2026",
-    "excerpt": "live now or not",
-    "body": [
-      "<p>live now or not&nbsp;</p>"
-    ]
-  },
-  {
     "id": 1,
     "lang": "en",
     "category": "Philosophy",
@@ -21,11 +10,11 @@
     ],
     "title": "On the Inner Citadel: Stillness in an Age of Perpetual Noise",
     "date": "December 19, 2026",
-    "excerpt": "aaaaaaaaaasfdasffafasfassfafasaffffffffffff please ggive me money\n\nnow is it live ?\n\none second thought",
+    "excerpt": "aaaaaaaaaasfdasffafasfassfafasaffffffffffff please ggive me money\n\nnow is it live ?\n\nhello",
     "body": [
       "<p>aaaaaaaaaasfdasffafasfassfafasaffffffffffff please ggive me money</p>",
       "<p>now is it live ?</p>",
-      "<p>one second thought</p>"
+      "<p>hello</p>"
     ],
     "footnotes": [
       "Marcus Aurelius, Meditations, Book IV.3: 'Nowhere can man find a quieter or more untroubled retreat than in his own soul.'"
