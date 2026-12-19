@@ -98,12 +98,25 @@
     const catEl = document.getElementById("doc-category");
     const wcEl = document.getElementById("word-count");
 
-    // Load saved draft
-    const draft = JSON.parse(localStorage.getItem("nihrantz_draft") || "null");
-    if (draft) {
-      titleEl.value = draft.title || "";
-      catEl.value = draft.category || "Philosophy";
-      if (draft.html) editor.innerHTML = draft.html;
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get("edit") ? Number(params.get("edit")) : null;
+
+    // Load essay if editing, otherwise load saved draft
+    if (editId) {
+      const essays = JSON.parse(localStorage.getItem("nihrantz_essays") || "[]");
+      const target = essays.find(e => e.id === editId);
+      if (target) {
+        titleEl.value = target.title || "";
+        catEl.value = target.category || "Philosophy";
+        editor.innerHTML = (target.body || []).map(p => p.startsWith("<") ? p : `<p>${p}</p>`).join("");
+      }
+    } else {
+      const draft = JSON.parse(localStorage.getItem("nihrantz_draft") || "null");
+      if (draft) {
+        titleEl.value = draft.title || "";
+        catEl.value = draft.category || "Philosophy";
+        if (draft.html) editor.innerHTML = draft.html;
+      }
     }
 
     function updateStats() {
@@ -164,17 +177,25 @@
       const mins = Math.max(1, Math.ceil(words / 200));
       const paragraphs = Array.from(editor.children).map(el => el.outerHTML).filter(Boolean);
       const essays = JSON.parse(localStorage.getItem("nihrantz_essays") || "[]");
-      essays.unshift({
-        id: Date.now(),
+      const updatedEssay = {
+        id: editId || Date.now(),
+        lang: "en",
         category: catEl.value,
         title,
         date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
-        readTime: `${mins} min read`,
         excerpt: text.slice(0, 160) + (text.length > 160 ? "..." : ""),
         body: paragraphs.length ? paragraphs : [editor.innerHTML]
-      });
+      };
+      if (editId) {
+        const idx = essays.findIndex(e => e.id === editId);
+        if (idx !== -1) essays[idx] = { ...essays[idx], ...updatedEssay };
+        else essays.unshift(updatedEssay);
+      } else {
+        essays.unshift(updatedEssay);
+      }
       localStorage.setItem("nihrantz_essays", JSON.stringify(essays));
-      alert("Published to your blog! Returning to homepage.");
+      localStorage.removeItem("nihrantz_draft");
+      alert(editId ? "Essay updated! Returning to homepage." : "Published to your blog! Returning to homepage.");
       window.location.href = "index.html";
     });
 
