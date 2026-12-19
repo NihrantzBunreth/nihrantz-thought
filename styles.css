@@ -30,9 +30,9 @@
 }
 
 :root {
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Lora', 'Noto Serif Khmer', Georgia, serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif Khmer', Georgia, serif;
+  --font-body: 'Lora', 'Noto Serif Khmer', 'Battambang', Georgia, serif;
+  --font-ui: 'Inter', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --reader-size: 1.08rem;
   --transition: 0.25s ease;
 }
