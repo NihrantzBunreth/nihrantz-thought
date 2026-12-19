@@ -627,6 +627,54 @@ body {
   cursor: pointer;
 }
 
+/* Editorial Ink-Wash Animations */
+@keyframes inkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-emblem-wrap {
+  animation: inkFadeUp 0.7s ease-out both;
+}
+
+.hero-title {
+  animation: inkFadeUp 0.7s ease-out 0.1s both;
+}
+
+.hero-tagline {
+  animation: inkFadeUp 0.7s ease-out 0.2s both;
+}
+
+.featured-card {
+  animation: inkFadeUp 0.7s ease-out 0.3s both;
+}
+
+.essay-item {
+  animation: inkFadeUp 0.5s ease-out both;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.essay-item:hover {
+  transform: translateX(4px);
+}
+
+.reader-view {
+  animation: inkFadeUp 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   .header-inner {
