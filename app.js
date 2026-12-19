@@ -55,7 +55,7 @@ const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
 const ADMIN_EMAIL = "nihrantz@gmail.com";
 
 let essaysData = JSON.parse(localStorage.getItem("nihrantz_essays")) || ESSAYS;
-let isAdmin = sessionStorage.getItem("nihrantz_admin") === "true";
+let isAdmin = localStorage.getItem("nihrantz_admin") === "true";
 let currentCategory = "All";
 
 function saveEssays() {
@@ -237,7 +237,7 @@ function openEditor(id = null) {
 document.getElementById("admin-toggle").addEventListener("click", () => {
   if (isAdmin) {
     isAdmin = false;
-    sessionStorage.removeItem("nihrantz_admin");
+    localStorage.removeItem("nihrantz_admin");
     renderEssays(currentCategory);
     return;
   }
@@ -250,7 +250,7 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
   const pass = prompt("Enter Admin Passphrase:");
   if (pass === "nihrantz2026") {
     isAdmin = true;
-    sessionStorage.setItem("nihrantz_admin", "true");
+    localStorage.setItem("nihrantz_admin", "true");
     renderEssays(currentCategory);
   } else if (pass !== null) {
     alert("Incorrect passphrase.");
