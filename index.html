@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,11 +7,11 @@
   <meta name="description" content="A personal space for independent essays, quiet reflections, and perspectives on ideas that matter." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Khmer:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Reading Progress Bar (visible in Article Reader View) -->
+  <!-- Top 2px Reading Progress Bar -->
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 
   <!-- Sticky Header -->
@@ -20,93 +20,143 @@
       <a href="#home" class="brand-logo" id="brand-home">NIHRANTZ'S THOUGHT</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#essays" class="nav-link" data-filter="All">Essays</a>
-        <a href="#essays" class="nav-link" data-filter="Philosophy">Reflections</a>
-        <a href="#essays" class="nav-link" data-filter="Personal">Notes</a>
+        <a href="#essays" class="nav-link" data-filter="Reflections">Reflections</a>
+        <button type="button" id="open-reading-list" class="nav-link nav-btn">Reading List <span id="bookmark-count" class="badge">0</span></button>
         <a href="#about" class="nav-link">About</a>
-        <a href="#essays" class="nav-link" data-filter="All">Archive</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark sepia reading mode" title="Toggle reading mode">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-        </button>
+        <div class="header-tools">
+          <button type="button" id="search-trigger" class="icon-btn" title="Search essays" aria-label="Search essays">⌕</button>
+          <button type="button" id="random-essay-btn" class="icon-btn" title="Random Essay (Surprise Me)" aria-label="Random Essay">✦</button>
+          <button type="button" id="theme-toggle" class="icon-btn" title="Cycle theme: Parchment / Sepia / Dark Night" aria-label="Cycle theme">◐</button>
+        </div>
       </nav>
+    </div>
+    <!-- Expandable Live Search Bar -->
+    <div id="search-bar-wrap" class="search-bar-wrap hidden">
+      <div class="container">
+        <input type="search" id="live-search" class="live-search" placeholder="Search titles, excerpts, body text, or tags..." aria-label="Search essays" />
+      </div>
     </div>
   </header>
 
   <!-- Main Feed View -->
   <main id="feed-view" class="main-content">
-    <!-- Hero Section -->
     <section class="hero container" id="home">
       <div class="hero-emblem-wrap">
         <img src="logo.png" alt="Nihrantz's Thought Classical Emblem" class="hero-emblem" />
       </div>
-      <h1 class="hero-title" id="hero-title" title="Click to toggle title">Welcome, Readers</h1>
+      <h1 class="hero-title" id="hero-title">Welcome, Readers</h1>
       <p class="hero-tagline">A personal space for independent essays, quiet reflections, and perspectives on ideas that matter.</p>
       <div class="ornamental-divider" aria-hidden="true">
         <span class="divider-line"></span>
-        <span class="divider-glyph">✦</span>
+        <span class="divider-glyph">◆</span>
         <span class="divider-line"></span>
       </div>
     </section>
 
-    <!-- Featured Essay Section -->
-    <section class="featured-section container" aria-label="Featured Essay">
-      <article class="featured-card" data-essay-id="1">
-        <div class="featured-meta">
-          <span class="category-label">Philosophy</span>
-          <span class="meta-dot">•</span>
-          <time datetime="2026-12-15">December 15, 2026</time>
-          <span class="meta-dot">•</span>
-          <span>6 min read</span>
-        </div>
-        <h2 class="featured-title">On the Inner Citadel: Stillness in an Age of Perpetual Noise</h2>
-        <p class="featured-excerpt">Marcus Aurelius wrote his <em>Meditations</em> not for an audience, but as a private fortress against the chaos of empire. What does it mean to cultivate that same quiet sovereignty over our attention today?</p>
-        <button type="button" class="read-link" data-open-essay="1">Read Essay <span aria-hidden="true">→</span></button>
-      </article>
-    </section>
-
-    <!-- Essay & Opinion Feed -->
+    <!-- Discovery & Filter Bar -->
     <section class="feed-section container" id="essays" aria-label="Essay and Opinion Feed">
-      <div class="filter-bar" role="tablist" aria-label="Filter essays by category">
-        <button type="button" class="filter-tab active" data-category="All" role="tab" aria-selected="true">All</button>
-        <button type="button" class="filter-tab" data-category="Philosophy" role="tab" aria-selected="false">Philosophy</button>
-        <button type="button" class="filter-tab" data-category="Society & Culture" role="tab" aria-selected="false">Society &amp; Culture</button>
-        <button type="button" class="filter-tab" data-category="Literature" role="tab" aria-selected="false">Literature</button>
-        <button type="button" class="filter-tab" data-category="Personal" role="tab" aria-selected="false">Personal</button>
+      <div class="controls-row">
+        <div class="filter-bar" role="tablist" aria-label="Filter essays by category">
+          <button type="button" class="filter-tab active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-category="Philosophy" role="tab" aria-selected="false">Philosophy</button>
+          <button type="button" class="filter-tab" data-category="Literature" role="tab" aria-selected="false">Literature</button>
+          <button type="button" class="filter-tab" data-category="Society & Culture" role="tab" aria-selected="false">Society &amp; Culture</button>
+          <button type="button" class="filter-tab" data-category="Reflections" role="tab" aria-selected="false">Reflections</button>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Filter by language">
+          <button type="button" class="lang-btn active" data-lang="All">All</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="km">ខ្មែរ</button>
+        </div>
       </div>
 
-      <div id="essay-list" class="essay-list">
-        <!-- Populated by app.js -->
-      </div>
+      <div id="essay-list" class="essay-list"></div>
     </section>
 
-    <!-- About Section -->
+    <!-- About & Newsletter -->
     <section class="about-section container" id="about">
       <div class="about-box">
         <span class="category-label">About the Author</span>
         <h2 class="about-title">BUNRETH Nihrantz (និរន្តរ៍)</h2>
         <p class="about-text">Writer, thinker, and student of classical philosophy. <em>Nihrantz's Thought</em> is an independent journal dedicated to slow reading, Stoic practice, literary criticism, and the examined life.</p>
       </div>
+
+      <form id="newsletter-form" class="newsletter-box" novalidate>
+        <div class="newsletter-copy">
+          <span class="category-label">Letters from the Agora</span>
+          <p>Receive new essays and quiet reflections directly.</p>
+        </div>
+        <div class="newsletter-input-row">
+          <input type="email" id="newsletter-email" placeholder="your@email.com" required aria-label="Email address" />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </div>
+        <p id="newsletter-msg" class="newsletter-msg" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <!-- Interactive Article Reader View -->
+  <!-- Distraction-Free Article Reader View -->
   <article id="reader-view" class="reader-view container hidden" aria-live="polite">
-    <div class="reader-nav">
+    <div class="reader-toolbar">
       <button type="button" id="back-to-feed" class="back-btn">← Back to Essays</button>
+      <div class="reader-controls">
+        <div class="font-size-group" role="group" aria-label="Adjust font size">
+          <button type="button" class="font-btn" data-size="sm">A-</button>
+          <button type="button" class="font-btn active" data-size="md">A</button>
+          <button type="button" class="font-btn" data-size="lg">A+</button>
+        </div>
+        <button type="button" id="reader-bookmark-btn" class="icon-btn" title="Save to Reading List" aria-label="Save to Reading List">♡</button>
+        <button type="button" id="print-btn" class="back-btn" title="Print or Save PDF">Print / PDF</button>
+      </div>
     </div>
+
     <header class="reader-header">
       <div class="reader-meta" id="reader-meta"></div>
       <h1 class="reader-title" id="reader-title"></h1>
     </header>
+
+    <details id="toc-box" class="toc-box hidden">
+      <summary>Table of Contents</summary>
+      <ul id="toc-list"></ul>
+    </details>
+
     <div class="reader-body" id="reader-body"></div>
+
+    <section id="footnotes-section" class="footnotes-section hidden">
+      <h3>Notes</h3>
+      <ol id="footnotes-list"></ol>
+    </section>
+
     <footer class="reader-footer">
-      <div class="ornamental-divider" aria-hidden="true">
-        <span class="divider-line"></span>
-        <span class="divider-glyph">✦</span>
-        <span class="divider-line"></span>
+      <div class="share-row">
+        <button type="button" id="copy-link-btn" class="share-btn">Copy Link</button>
+        <a id="share-telegram" class="share-btn" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a id="share-facebook" class="share-btn" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="share-x" class="share-btn" target="_blank" rel="noopener noreferrer">X</a>
       </div>
-      <p class="author-signature">Written by <strong>BUNRETH Nihrantz (និរន្តរ៍)</strong> · <a href="https://www.instagram.com/nihrantz?evlk=ODB2NzhocHgxc2Fw" target="_blank" rel="noopener noreferrer" class="handle">@nihrantz</a></p>
+      <p class="author-signature">— <a href="https://www.instagram.com/nihrantz?evlk=ODB2NzhocHgxc2Fw" target="_blank" rel="noopener noreferrer" class="handle">@nihrantz</a></p>
     </footer>
+
+    <section class="related-section" id="related-section">
+      <h3 class="related-heading">Related Essays</h3>
+      <div id="related-list" class="related-grid"></div>
+    </section>
   </article>
+
+  <!-- Slide-Over Reading List Drawer -->
+  <aside id="reading-drawer" class="drawer hidden" aria-label="Saved Reading List">
+    <div class="drawer-header">
+      <h2>Reading List</h2>
+      <button type="button" id="close-drawer" class="back-btn">✕ Close</button>
+    </div>
+    <div id="drawer-list" class="drawer-list"></div>
+  </aside>
+
+  <!-- Floating Quote Copy Tooltip -->
+  <button type="button" id="quote-tooltip" class="quote-tooltip hidden">Copy Quote</button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- Minimal Footer -->
   <footer class="site-footer">
@@ -131,28 +181,25 @@
       </div>
       <form id="admin-form" class="admin-form">
         <input type="hidden" id="edit-id" />
-        <label>Title
-          <input type="text" id="edit-title" required placeholder="Essay title..." />
-        </label>
+        <label>Title <input type="text" id="edit-title" required /></label>
         <div class="admin-row">
           <label>Category
             <select id="edit-category">
               <option value="Philosophy">Philosophy</option>
-              <option value="Society & Culture">Society &amp; Culture</option>
               <option value="Literature">Literature</option>
-              <option value="Personal">Personal</option>
+              <option value="Society & Culture">Society &amp; Culture</option>
+              <option value="Reflections">Reflections</option>
             </select>
           </label>
-          <label>Read Time
-            <input type="text" id="edit-readtime" value="5 min read" required />
+          <label>Language
+            <select id="edit-lang">
+              <option value="en">English (EN)</option>
+              <option value="km">Khmer (ខ្មែរ)</option>
+            </select>
           </label>
         </div>
-        <label>Excerpt
-          <textarea id="edit-excerpt" rows="2" required placeholder="Brief 1-2 sentence summary..."></textarea>
-        </label>
-        <label>Body (separate paragraphs with a blank line)
-          <textarea id="edit-body" rows="8" required placeholder="Write your essay here..."></textarea>
-        </label>
+        <label>Excerpt <textarea id="edit-excerpt" rows="2" required></textarea></label>
+        <label>Body (blank line between paragraphs) <textarea id="edit-body" rows="8" required></textarea></label>
         <div class="admin-actions">
           <button type="submit" class="btn-primary">Publish Essay</button>
           <button type="button" id="admin-export" class="btn-secondary">Export JSON</button>
@@ -161,7 +208,6 @@
     </div>
   </div>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="app.js"></script>
 </body>
 </html>
