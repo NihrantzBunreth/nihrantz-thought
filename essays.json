@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "lang": "en",
+    "category": "Philosophy",
+    "tags": ["Stoicism", "Attention", "Marcus Aurelius"],
+    "title": "On the Inner Citadel: Stillness in an Age of Perpetual Noise",
+    "date": "December 15, 2026",
+    "excerpt": "Marcus Aurelius wrote his Meditations not for an audience, but as a private fortress against the chaos of empire.",
+    "body": [
+      "Every morning, before the city wakes, there is a brief interval in which the mind belongs entirely to itself. In the ancient world, the Stoics called this returning to the inner citadel<sup><a href='#fn-1' class='fn-ref'>[1]</a></sup>—a deliberate retreat into reason before engaging with the demands of public life.",
+      "<h2>The Architecture of Attention</h2>",
+      "Modernity, by contrast, treats attention as a public utility to be mined. We are invited to react before we have reflected, to speak before we have listened, and to mistake velocity for clarity.",
+      "<blockquote>\"You have power over your mind—not outside events. Realize this, and you will find strength.\" — Marcus Aurelius</blockquote>",
+      "<h2>Practicing Quiet Sovereignty</h2>",
+      "To rebuild the inner citadel does not require withdrawing from society. Rather, it asks that we bring a measure of stillness into our engagements—choosing depth over volume, and principle over impulse."
+    ],
+    "footnotes": [
+      "Marcus Aurelius, Meditations, Book IV.3: 'Nowhere can man find a quieter or more untroubled retreat than in his own soul.'"
+    ]
+  },
+  {
+    "id": 2,
+    "lang": "en",
+    "category": "Society & Culture",
+    "tags": ["Agora", "Civic Life", "Writing"],
+    "title": "The Return of the Agora: Why Small Digital Spaces Matter",
+    "date": "December 8, 2026",
+    "excerpt": "When public discourse is optimized for outrage, the quiet personal essay becomes a radical act of civic hospitality.",
+    "body": [
+      "In classical Athens, the Agora was neither a sterile lecture hall nor a shouting match; it was a shared square where citizens met to test ideas in conversation<sup><a href='#fn-1' class='fn-ref'>[1]</a></sup>.",
+      "<h2>Beyond the Algorithm</h2>",
+      "Independent blogs and personal journals are the closest modern equivalent to that square. They are unhurried, accountable to a single voice, and free from the algorithmic incentives that reward division.",
+      "<blockquote>\"I cannot teach anybody anything. I can only make them think.\" — Socrates</blockquote>",
+      "When we write slowly and read attentively, we restore a measure of dignity to public thought."
+    ],
+    "footnotes": [
+      "The Athenian Agora served as the center of athletic, artistic, spiritual, and political life in the city."
+    ]
+  },
+  {
+    "id": 3,
+    "lang": "en",
+    "category": "Literature",
+    "tags": ["Aristotle", "Eudaimonia", "Craft"],
+    "title": "Reading Slowly with Aristotle: On Eudaimonia and Craft",
+    "date": "November 29, 2026",
+    "excerpt": "Human flourishing is not a fleeting mood—it is an active practice shaped by habit, friendship, and patient excellence.",
+    "body": [
+      "Aristotle begins the Nicomachean Ethics with a simple observation: every craft and every inquiry aims at some good. Yet we often confuse the tools of living with the art of living itself.",
+      "<h2>Habit as Character</h2>",
+      "Eudaimonia—often translated as flourishing—is not something stumbled upon by accident. It is cultivated daily through deliberate habit, intellectual honesty, and the company of good friends<sup><a href='#fn-1' class='fn-ref'>[1]</a></sup>.",
+      "<blockquote>\"We are what we repeatedly do. Excellence, then, is not an act, but a habit.\"</blockquote>",
+      "To read the ancients slowly is to be reminded that wisdom is rarely novel; it is almost always remembered."
+    ],
+    "footnotes": [
+      "Aristotle, Nicomachean Ethics, Book I & II."
+    ]
+  },
+  {
+    "id": 4,
+    "lang": "km",
+    "category": "Reflections",
+    "tags": ["សតិ", "ទស្សនវិជ្ជា", "Khmer"],
+    "title": "សិល្បៈនៃភាពស្ងប់ស្ងាត់៖ ការវិលត្រឡប់មករកខ្លួនឯង",
+    "date": "December 2, 2026",
+    "excerpt": "ក្នុងពិភពលោកដែលពោរពេញដោយសំឡេងរំខាន ភាពស្ងប់ស្ងាត់គឺជាកម្លាំងខាងក្នុងដ៏សំខាន់បំខាន់បំផុត។",
+    "body": [
+      "រាល់ព្រឹកព្រលឹម មុនពេលទីក្រុងភ្ញាក់ពីដំណេក មានពេលវេលាដ៏ខ្លីមួយដែលចិត្តរបស់យើងជាកម្មសិទ្ធិរបស់ខ្លួនឯងទាំងស្រុង។ ទស្សនវិទូក្រិកបុរាណបានហៅស្ថានភាពនេះថា ការវិលត្រឡប់ទៅកាន់បន្ទាយខាងក្នុង<sup><a href='#fn-1' class='fn-ref'>[1]</a></sup>។",
+      "<h2>ការស្តាប់សំឡេងខាងក្នុង</h2>",
+      "ការអានយឺតៗ និងការសរសេរដោយយកចិត្តទុកដាក់ ជួយឱ្យយើងយល់ពីតម្លៃពិតនៃជីវិត និងការគិតពិចារណាដោយឯករាជ្យ។"
+    ],
+    "footnotes": [
+      "ទស្សនវិជ្ជាស្តូអ៊ីក (Stoicism) បង្រៀនឱ្យមនុស្សគ្រប់គ្រងចិត្តគំនិតរបស់ខ្លួនឯង។"
+    ]
+  }
+]
