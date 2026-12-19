@@ -231,25 +231,6 @@ function openEditor(id = null) {
   adminModal.classList.remove("hidden");
 }
 
-function parseJwt(token) {
-  const base64Url = token.split(".")[1];
-  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-  return JSON.parse(decodeURIComponent(atob(base64).split("").map(c =>
-    "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
-  ).join("")));
-}
-
-function handleGoogleCredential(response) {
-  const payload = parseJwt(response.credential);
-  if (payload.email && payload.email.toLowerCase() === ADMIN_EMAIL) {
-    isAdmin = true;
-    sessionStorage.setItem("nihrantz_admin", "true");
-    renderEssays(currentCategory);
-  } else {
-    alert(`Unauthorized account (${payload.email}). Admin access is restricted to ${ADMIN_EMAIL}.`);
-  }
-}
-
 document.getElementById("admin-toggle").addEventListener("click", () => {
   if (isAdmin) {
     isAdmin = false;
@@ -257,14 +238,19 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
     renderEssays(currentCategory);
     return;
   }
-  if (window.google?.accounts?.id && !GOOGLE_CLIENT_ID.startsWith("YOUR_GOOGLE_CLIENT_ID")) {
-    google.accounts.id.initialize({
-      client_id: GOOGLE_CLIENT_ID,
-      callback: handleGoogleCredential
-    });
-    google.accounts.id.prompt();
-  } else {
-    alert("Google Sign-In is ready—paste your Google Cloud OAuth Client ID into GOOGLE_CLIENT_ID in app.js.");
+  const email = prompt("Enter Admin Email:");
+  if (email === null) return;
+  if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
+    alert(`Unauthorized email. Admin access is restricted to ${ADMIN_EMAIL}.`);
+    return;
+  }
+  const pass = prompt("Enter Admin Passphrase:");
+  if (pass === "nihrantz2026") {
+    isAdmin = true;
+    sessionStorage.setItem("nihrantz_admin", "true");
+    renderEssays(currentCategory);
+  } else if (pass !== null) {
+    alert("Incorrect passphrase.");
   }
 });
 
