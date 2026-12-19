@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIHRANTZ'S THOUGHT — BUNRETH Nihrantz (និរន្តរ៍)</title>
+  <meta name="description" content="A personal space for independent essays, quiet reflections, and perspectives on ideas that matter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reading Progress Bar (visible in Article Reader View) -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" id="brand-home">NIHRANTZ'S THOUGHT</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#essays" class="nav-link" data-filter="All">Essays</a>
+        <a href="#essays" class="nav-link" data-filter="Philosophy">Reflections</a>
+        <a href="#essays" class="nav-link" data-filter="Personal">Notes</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#essays" class="nav-link" data-filter="All">Archive</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark sepia reading mode" title="Toggle reading mode">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Feed View -->
+  <main id="feed-view" class="main-content">
+    <!-- Hero Section -->
+    <section class="hero container" id="home">
+      <div class="hero-emblem-wrap">
+        <img src="logo.png" alt="Nihrantz's Thought Classical Emblem" class="hero-emblem" />
+      </div>
+      <h1 class="hero-title" id="hero-title" title="Click to toggle title">Welcome, Readers</h1>
+      <p class="hero-tagline">A personal space for independent essays, quiet reflections, and perspectives on ideas that matter.</p>
+      <div class="ornamental-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-glyph">✦</span>
+        <span class="divider-line"></span>
+      </div>
+    </section>
+
+    <!-- Featured Essay Section -->
+    <section class="featured-section container" aria-label="Featured Essay">
+      <article class="featured-card" data-essay-id="1">
+        <div class="featured-meta">
+          <span class="category-label">Philosophy</span>
+          <span class="meta-dot">•</span>
+          <time datetime="2026-12-15">December 15, 2026</time>
+          <span class="meta-dot">•</span>
+          <span>6 min read</span>
+        </div>
+        <h2 class="featured-title">On the Inner Citadel: Stillness in an Age of Perpetual Noise</h2>
+        <p class="featured-excerpt">Marcus Aurelius wrote his <em>Meditations</em> not for an audience, but as a private fortress against the chaos of empire. What does it mean to cultivate that same quiet sovereignty over our attention today?</p>
+        <button type="button" class="read-link" data-open-essay="1">Read Essay <span aria-hidden="true">→</span></button>
+      </article>
+    </section>
+
+    <!-- Essay & Opinion Feed -->
+    <section class="feed-section container" id="essays" aria-label="Essay and Opinion Feed">
+      <div class="filter-bar" role="tablist" aria-label="Filter essays by category">
+        <button type="button" class="filter-tab active" data-category="All" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-tab" data-category="Philosophy" role="tab" aria-selected="false">Philosophy</button>
+        <button type="button" class="filter-tab" data-category="Society & Culture" role="tab" aria-selected="false">Society &amp; Culture</button>
+        <button type="button" class="filter-tab" data-category="Literature" role="tab" aria-selected="false">Literature</button>
+        <button type="button" class="filter-tab" data-category="Personal" role="tab" aria-selected="false">Personal</button>
+      </div>
+
+      <div id="essay-list" class="essay-list">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section container" id="about">
+      <div class="about-box">
+        <span class="category-label">About the Author</span>
+        <h2 class="about-title">BUNRETH Nihrantz (និរន្តរ៍)</h2>
+        <p class="about-text">Writer, thinker, and student of classical philosophy. <em>Nihrantz's Thought</em> is an independent journal dedicated to slow reading, Stoic practice, literary criticism, and the examined life.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Article Reader View -->
+  <article id="reader-view" class="reader-view container hidden" aria-live="polite">
+    <div class="reader-nav">
+      <button type="button" id="back-to-feed" class="back-btn">← Back to Essays</button>
+    </div>
+    <header class="reader-header">
+      <div class="reader-meta" id="reader-meta"></div>
+      <h1 class="reader-title" id="reader-title"></h1>
+    </header>
+    <div class="reader-body" id="reader-body"></div>
+    <footer class="reader-footer">
+      <div class="ornamental-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-glyph">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="author-signature">Written by <strong>BUNRETH Nihrantz (និរន្តរ៍)</strong> · <span class="handle">@nihrantz</span></p>
+    </footer>
+  </article>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="copyright">© 2026 Nihrantz's Thought</p>
+      <div class="footer-links">
+        <a href="#home">Top</a>
+        <a href="#essays">Archive</a>
+        <a href="#about">About</a>
+        <a href="https://nihrantz.wordpress.com" target="_blank" rel="noopener noreferrer">@nihrantz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
