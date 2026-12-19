@@ -70,7 +70,10 @@ function renderEssays(category = "All") {
   const adminBarHtml = isAdmin ? `
     <div class="admin-bar">
       <span>Admin Mode Active</span>
-      <button type="button" class="btn-primary" id="new-essay-btn">+ New Essay</button>
+      <div style="display:flex;gap:10px;">
+        <a href="writer.html" class="btn-secondary" style="text-decoration:none;">Open Writing Studio</a>
+        <button type="button" class="btn-primary" id="new-essay-btn">+ Quick Essay</button>
+      </div>
     </div>
   ` : "";
 
