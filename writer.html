@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Studio — NIHRANTZ'S THOUGHT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .studio-wrap { max-width: 960px; margin: 28px auto 64px; padding: 0 20px; }
+    .studio-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .studio-meta-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .studio-input { width: 100%; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--hairline); color: var(--ink-primary); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+    .studio-select { width: 100%; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--hairline); color: var(--ink-primary); font-family: var(--font-ui); font-size: 13px; }
+    .word-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--hairline); border-bottom: none; position: sticky; top: 64px; z-index: 50; }
+    .tb-btn, .tb-select { background: var(--bg-primary); border: 1px solid var(--hairline); color: var(--ink-primary); padding: 5px 10px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; border-radius: 3px; }
+    .tb-btn:hover { border-color: var(--accent-bronze); color: var(--accent-bronze); }
+    .tb-sep { width: 1px; background: var(--hairline); margin: 0 4px; }
+    .word-page { min-height: 62vh; background: #fffdf9; color: #141311; border: 1px solid var(--hairline); padding: 48px 56px; font-family: 'Lora', Georgia, serif; font-size: 1.08rem; line-height: 1.85; outline: none; box-shadow: 0 4px 20px rgba(20,19,17,0.04); }
+    .word-page blockquote { border-left: 2px solid #8B6F47; padding-left: 18px; margin: 1.2em 0; font-style: italic; color: #4E4A43; }
+    .studio-status { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; font-family: var(--font-ui); font-size: 12px; color: var(--ink-secondary); }
+    @media (max-width: 640px) { .studio-meta-row { grid-template-columns: 1fr; } .word-page { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">← Back to NIHRANTZ'S THOUGHT</a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button type="button" id="download-doc" class="btn-secondary">Download .doc</button>
+        <button type="button" id="publish-btn" class="btn-primary">Publish to Blog</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-wrap">
+    <div class="studio-meta-row">
+      <input type="text" id="doc-title" class="studio-input" placeholder="Untitled Essay..." />
+      <select id="doc-category" class="studio-select">
+        <option value="Philosophy">Philosophy</option>
+        <option value="Society & Culture">Society &amp; Culture</option>
+        <option value="Literature">Literature</option>
+        <option value="Personal">Personal</option>
+      </select>
+    </div>
+
+    <div class="word-toolbar" role="toolbar" aria-label="Formatting toolbar">
+      <button type="button" class="tb-btn" data-cmd="undo" title="Undo">↶</button>
+      <button type="button" class="tb-btn" data-cmd="redo" title="Redo">↷</button>
+      <span class="tb-sep"></span>
+      <select class="tb-select" id="format-block" title="Paragraph style">
+        <option value="p">Normal</option>
+        <option value="h1">Heading 1</option>
+        <option value="h2">Heading 2</option>
+        <option value="h3">Heading 3</option>
+        <option value="blockquote">Quote</option>
+      </select>
+      <select class="tb-select" id="font-family" title="Font">
+        <option value="Lora, Georgia, serif">Lora</option>
+        <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+        <option value="Inter, sans-serif">Inter</option>
+        <option value="Georgia, serif">Georgia</option>
+      </select>
+      <span class="tb-sep"></span>
+      <button type="button" class="tb-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+      <button type="button" class="tb-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+      <button type="button" class="tb-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+      <button type="button" class="tb-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <span class="tb-sep"></span>
+      <button type="button" class="tb-btn" data-cmd="justifyLeft" title="Align Left">⫷</button>
+      <button type="button" class="tb-btn" data-cmd="justifyCenter" title="Center">≡</button>
+      <button type="button" class="tb-btn" data-cmd="justifyRight" title="Align Right">⫸</button>
+      <button type="button" class="tb-btn" data-cmd="justifyFull" title="Justify">≣</button>
+      <span class="tb-sep"></span>
+      <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet List">• List</button>
+      <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+      <span class="tb-sep"></span>
+      <button type="button" class="tb-btn" id="insert-link" title="Insert Link">🔗 Link</button>
+      <button type="button" class="tb-btn" id="insert-img" title="Insert Image">🖼 Image</button>
+      <button type="button" class="tb-btn" data-cmd="removeFormat" title="Clear Formatting">✕ Clear</button>
+    </div>
+
+    <div id="editor" class="word-page" contenteditable="true" spellcheck="true">
+      <p>Begin writing your essay here...</p>
+    </div>
+
+    <div class="studio-status">
+      <span id="word-count">0 words · 0 characters · 1 min read</span>
+      <span id="save-status">Draft auto-saved locally</span>
+    </div>
+  </main>
+
+  <script>
+    const editor = document.getElementById("editor");
+    const titleEl = document.getElementById("doc-title");
+    const catEl = document.getElementById("doc-category");
+    const wcEl = document.getElementById("word-count");
+
+    // Load saved draft
+    const draft = JSON.parse(localStorage.getItem("nihrantz_draft") || "null");
+    if (draft) {
+      titleEl.value = draft.title || "";
+      catEl.value = draft.category || "Philosophy";
+      if (draft.html) editor.innerHTML = draft.html;
+    }
+
+    function updateStats() {
+      const text = editor.innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      wcEl.textContent = `${words} words · ${text.length} characters · ${mins} min read`;
+      localStorage.setItem("nihrantz_draft", JSON.stringify({
+        title: titleEl.value,
+        category: catEl.value,
+        html: editor.innerHTML
+      }));
+    }
+
+    document.querySelectorAll(".tb-btn[data-cmd]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.execCommand(btn.dataset.cmd, false, null);
+        editor.focus();
+        updateStats();
+      });
+    });
+
+    document.getElementById("format-block").addEventListener("change", e => {
+      document.execCommand("formatBlock", false, e.target.value);
+      editor.focus();
+    });
+
+    document.getElementById("font-family").addEventListener("change", e => {
+      document.execCommand("fontName", false, e.target.value);
+      editor.focus();
+    });
+
+    document.getElementById("insert-link").addEventListener("click", () => {
+      const url = prompt("Enter URL:");
+      if (url) document.execCommand("createLink", false, url);
+    });
+
+    document.getElementById("insert-img").addEventListener("click", () => {
+      const url = prompt("Enter Image URL:");
+      if (url) document.execCommand("insertImage", false, url);
+    });
+
+    document.getElementById("download-doc").addEventListener("click", () => {
+      const title = titleEl.value.trim() || "Untitled-Essay";
+      const html = `<html><head><meta charset="utf-8"><title>${title}</title></head><body><h1>${title}</h1>${editor.innerHTML}</body></html>`;
+      const blob = new Blob([html], { type: "application/msword" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${title.replace(/\s+/g, "-").toLowerCase()}.doc`;
+      a.click();
+    });
+
+    document.getElementById("publish-btn").addEventListener("click", () => {
+      const title = titleEl.value.trim();
+      if (!title) return alert("Please enter an essay title.");
+      const text = editor.innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      const paragraphs = Array.from(editor.children).map(el => el.outerHTML).filter(Boolean);
+      const essays = JSON.parse(localStorage.getItem("nihrantz_essays") || "[]");
+      essays.unshift({
+        id: Date.now(),
+        category: catEl.value,
+        title,
+        date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+        readTime: `${mins} min read`,
+        excerpt: text.slice(0, 160) + (text.length > 160 ? "..." : ""),
+        body: paragraphs.length ? paragraphs : [editor.innerHTML]
+      });
+      localStorage.setItem("nihrantz_essays", JSON.stringify(essays));
+      alert("Published to your blog! Returning to homepage.");
+      window.location.href = "index.html";
+    });
+
+    editor.addEventListener("input", updateStats);
+    titleEl.addEventListener("input", updateStats);
+    catEl.addEventListener("change", updateStats);
+    updateStats();
+  </script>
+</body>
+</html>
