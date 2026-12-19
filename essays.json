@@ -3,7 +3,11 @@
     "id": 1,
     "lang": "en",
     "category": "Philosophy",
-    "tags": ["Stoicism", "Attention", "Marcus Aurelius"],
+    "tags": [
+      "Stoicism",
+      "Attention",
+      "Marcus Aurelius"
+    ],
     "title": "On the Inner Citadel: Stillness in an Age of Perpetual Noise",
     "date": "December 15, 2026",
     "excerpt": "Marcus Aurelius wrote his Meditations not for an audience, but as a private fortress against the chaos of empire.",
@@ -23,7 +27,11 @@
     "id": 2,
     "lang": "en",
     "category": "Society & Culture",
-    "tags": ["Agora", "Civic Life", "Writing"],
+    "tags": [
+      "Agora",
+      "Civic Life",
+      "Writing"
+    ],
     "title": "The Return of the Agora: Why Small Digital Spaces Matter",
     "date": "December 8, 2026",
     "excerpt": "When public discourse is optimized for outrage, the quiet personal essay becomes a radical act of civic hospitality.",
@@ -42,7 +50,11 @@
     "id": 3,
     "lang": "en",
     "category": "Literature",
-    "tags": ["Aristotle", "Eudaimonia", "Craft"],
+    "tags": [
+      "Aristotle",
+      "Eudaimonia",
+      "Craft"
+    ],
     "title": "Reading Slowly with Aristotle: On Eudaimonia and Craft",
     "date": "November 29, 2026",
     "excerpt": "Human flourishing is not a fleeting mood—it is an active practice shaped by habit, friendship, and patient excellence.",
@@ -59,16 +71,18 @@
   },
   {
     "id": 4,
-    "lang": "km",
-    "category": "Reflections",
-    "tags": ["សតិ", "ទស្សនវិជ្ជា", "Khmer"],
+    "lang": "en",
+    "category": "",
+    "tags": [
+      "សតិ",
+      "ទស្សនវិជ្ជា",
+      "Khmer"
+    ],
     "title": "សិល្បៈនៃភាពស្ងប់ស្ងាត់៖ ការវិលត្រឡប់មករកខ្លួនឯង",
-    "date": "December 2, 2026",
-    "excerpt": "ក្នុងពិភពលោកដែលពោរពេញដោយសំឡេងរំខាន ភាពស្ងប់ស្ងាត់គឺជាកម្លាំងខាងក្នុងដ៏សំខាន់បំខាន់បំផុត។",
+    "date": "December 19, 2026",
+    "excerpt": "ការប្រៀបធៀបរវាង សាង យ៉ាង (Shang Yang / 商鞅) និង គួយ គូជឺ (Guiguzi / 鬼谷子)៖ តួអង្គប្រវត្តិសាស្ត្រចិនដ៏សំខាន់ពីររូប ដែលបានដើរតួនាទីយ៉ាងសំខាន់នៅក្នុងភូមិសាស្ត្រនយោបា...",
     "body": [
-      "រាល់ព្រឹកព្រលឹម មុនពេលទីក្រុងភ្ញាក់ពីដំណេក មានពេលវេលាដ៏ខ្លីមួយដែលចិត្តរបស់យើងជាកម្មសិទ្ធិរបស់ខ្លួនឯងទាំងស្រុង។ ទស្សនវិទូក្រិកបុរាណបានហៅស្ថានភាពនេះថា ការវិលត្រឡប់ទៅកាន់បន្ទាយខាងក្នុង<sup><a href='#fn-1' class='fn-ref'>[1]</a></sup>។",
-      "<h2>ការស្តាប់សំឡេងខាងក្នុង</h2>",
-      "ការអានយឺតៗ និងការសរសេរដោយយកចិត្តទុកដាក់ ជួយឱ្យយើងយល់ពីតម្លៃពិតនៃជីវិត និងការគិតពិចារណាដោយឯករាជ្យ។"
+      "<h1>ការប្រៀបធៀបរវាង សាង យ៉ាង (Shang Yang / 商鞅) និង គួយ គូជឺ (Guiguzi / 鬼谷子)៖ តួអង្គប្រវត្តិសាស្ត្រចិនដ៏សំខាន់ពីររូប ដែលបានដើរតួនាទីយ៉ាងសំខាន់នៅក្នុងភូមិសាស្ត្រនយោបាយចិន-កម្ពុជាសម័យទំនើប</h1>"
     ],
     "footnotes": [
       "ទស្សនវិជ្ជាស្តូអ៊ីក (Stoicism) បង្រៀនឱ្យមនុស្សគ្រប់គ្រងចិត្តគំនិតរបស់ខ្លួនឯង។"
