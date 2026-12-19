@@ -51,14 +51,27 @@ const progressBar = document.getElementById("reading-progress");
 const themeToggle = document.getElementById("theme-toggle");
 const heroTitle = document.getElementById("hero-title");
 
+let essaysData = JSON.parse(localStorage.getItem("nihrantz_essays")) || ESSAYS;
+let isAdmin = sessionStorage.getItem("nihrantz_admin") === "true";
 let currentCategory = "All";
+
+function saveEssays() {
+  localStorage.setItem("nihrantz_essays", JSON.stringify(essaysData));
+}
 
 function renderEssays(category = "All") {
   const filtered = category === "All"
-    ? ESSAYS
-    : ESSAYS.filter(e => e.category === category);
+    ? essaysData
+    : essaysData.filter(e => e.category === category);
 
-  essayListEl.innerHTML = filtered.map(essay => `
+  const adminBarHtml = isAdmin ? `
+    <div class="admin-bar">
+      <span>Admin Mode Active</span>
+      <button type="button" class="btn-primary" id="new-essay-btn">+ New Essay</button>
+    </div>
+  ` : "";
+
+  essayListEl.innerHTML = adminBarHtml + filtered.map(essay => `
     <article class="essay-item" tabindex="0" data-open-essay="${essay.id}">
       <div class="essay-meta">
         <span class="category-label">${essay.category}</span>
@@ -69,8 +82,35 @@ function renderEssays(category = "All") {
       </div>
       <h3 class="essay-title">${essay.title}</h3>
       <p class="essay-excerpt">${essay.excerpt}</p>
+      ${isAdmin ? `
+        <div class="admin-item-actions">
+          <button type="button" data-edit-essay="${essay.id}">Edit</button>
+          <button type="button" data-delete-essay="${essay.id}">Delete</button>
+        </div>
+      ` : ""}
     </article>
   `).join("");
+
+  if (isAdmin) {
+    document.getElementById("new-essay-btn")?.addEventListener("click", () => openEditor());
+    essayListEl.querySelectorAll("[data-edit-essay]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        openEditor(Number(btn.dataset.editEssay));
+      });
+    });
+    essayListEl.querySelectorAll("[data-delete-essay]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const id = Number(btn.dataset.deleteEssay);
+        if (confirm("Delete this essay?")) {
+          essaysData = essaysData.filter(item => item.id !== id);
+          saveEssays();
+          renderEssays(currentCategory);
+        }
+      });
+    });
+  }
 
   essayListEl.querySelectorAll("[data-open-essay]").forEach(el => {
     el.addEventListener("click", () => openEssay(Number(el.dataset.openEssay)));
@@ -84,7 +124,7 @@ function renderEssays(category = "All") {
 }
 
 function openEssay(id) {
-  const essay = ESSAYS.find(e => e.id === id);
+  const essay = essaysData.find(e => e.id === id);
   if (!essay) return;
 
   document.getElementById("reader-meta").innerHTML = `
@@ -172,5 +212,73 @@ themeToggle.addEventListener("click", () => {
 });
 
 window.addEventListener("scroll", updateProgress);
+
+// Admin Mode Controls
+const adminModal = document.getElementById("admin-modal");
+const adminForm = document.getElementById("admin-form");
+
+function openEditor(id = null) {
+  const essay = id ? essaysData.find(e => e.id === id) : null;
+  document.getElementById("edit-id").value = essay ? essay.id : "";
+  document.getElementById("edit-title").value = essay ? essay.title : "";
+  document.getElementById("edit-category").value = essay ? essay.category : "Philosophy";
+  document.getElementById("edit-readtime").value = essay ? essay.readTime : "5 min read";
+  document.getElementById("edit-excerpt").value = essay ? essay.excerpt : "";
+  document.getElementById("edit-body").value = essay ? essay.body.join("\n\n") : "";
+  adminModal.classList.remove("hidden");
+}
+
+document.getElementById("admin-toggle").addEventListener("click", () => {
+  if (isAdmin) {
+    isAdmin = false;
+    sessionStorage.removeItem("nihrantz_admin");
+    renderEssays(currentCategory);
+    return;
+  }
+  const pass = prompt("Enter Admin Passphrase:");
+  if (pass === "nihrantz2026") {
+    isAdmin = true;
+    sessionStorage.setItem("nihrantz_admin", "true");
+    renderEssays(currentCategory);
+  } else if (pass !== null) {
+    alert("Incorrect passphrase.");
+  }
+});
+
+document.getElementById("admin-close").addEventListener("click", () => {
+  adminModal.classList.add("hidden");
+});
+
+adminForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const idVal = document.getElementById("edit-id").value;
+  const newEssay = {
+    id: idVal ? Number(idVal) : Date.now(),
+    title: document.getElementById("edit-title").value.trim(),
+    category: document.getElementById("edit-category").value,
+    readTime: document.getElementById("edit-readtime").value.trim(),
+    date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+    excerpt: document.getElementById("edit-excerpt").value.trim(),
+    body: document.getElementById("edit-body").value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+  };
+  if (idVal) {
+    essaysData = essaysData.map(item => item.id === newEssay.id ? newEssay : item);
+  } else {
+    essaysData.unshift(newEssay);
+  }
+  saveEssays();
+  adminModal.classList.add("hidden");
+  renderEssays(currentCategory);
+});
+
+document.getElementById("admin-export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(essaysData, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "essays.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
 
 renderEssays(currentCategory);
