@@ -207,12 +207,8 @@
       localStorage.setItem("nihrantz_essays", JSON.stringify(essays));
       localStorage.removeItem("nihrantz_draft");
 
-      // Push essays.json to GitHub
-      let token = localStorage.getItem("nihrantz_gh_token");
-      if (!token) {
-        token = prompt("Enter your GitHub Personal Access Token (saved once for auto-push):");
-        if (token) localStorage.setItem("nihrantz_gh_token", token.trim());
-      }
+      // Push essays.json to GitHub (never saved in localStorage)
+      const token = prompt("Enter your GitHub Personal Access Token to publish:");
       if (token) {
         try {
           const api = "https://api.github.com/repos/NihrantzBunreth/nihrantz-thought/contents/essays.json";
