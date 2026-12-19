@@ -172,42 +172,6 @@
     </div>
   </footer>
 
-  <!-- Admin Editor Modal -->
-  <div id="admin-modal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="admin-modal-card">
-      <div class="admin-modal-header">
-        <h2 id="admin-modal-title" class="admin-modal-title">Write / Edit Essay</h2>
-        <button type="button" id="admin-close" class="back-btn">✕ Close</button>
-      </div>
-      <form id="admin-form" class="admin-form">
-        <input type="hidden" id="edit-id" />
-        <label>Title <input type="text" id="edit-title" required /></label>
-        <div class="admin-row">
-          <label>Category
-            <select id="edit-category">
-              <option value="Philosophy">Philosophy</option>
-              <option value="Literature">Literature</option>
-              <option value="Society & Culture">Society &amp; Culture</option>
-              <option value="Reflections">Reflections</option>
-            </select>
-          </label>
-          <label>Language
-            <select id="edit-lang">
-              <option value="en">English (EN)</option>
-              <option value="km">Khmer (ខ្មែរ)</option>
-            </select>
-          </label>
-        </div>
-        <label>Excerpt <textarea id="edit-excerpt" rows="2" required></textarea></label>
-        <label>Body (blank line between paragraphs) <textarea id="edit-body" rows="8" required></textarea></label>
-        <div class="admin-actions">
-          <button type="submit" class="btn-primary">Publish Essay</button>
-          <button type="button" id="admin-export" class="btn-secondary">Export JSON</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script src="app.js"></script>
 </body>
 </html>
