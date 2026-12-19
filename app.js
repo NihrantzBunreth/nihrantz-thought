@@ -235,6 +235,12 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
     renderEssays(currentCategory);
     return;
   }
+  const email = prompt("Enter Admin Email:");
+  if (email === null) return;
+  if (email.trim().toLowerCase() !== "nihrantz@gmail.com") {
+    alert("Unauthorized email. Admin access is restricted to nihrantz@gmail.com.");
+    return;
+  }
   const pass = prompt("Enter Admin Passphrase:");
   if (pass === "nihrantz2026") {
     isAdmin = true;
