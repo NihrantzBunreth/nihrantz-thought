@@ -174,9 +174,14 @@ function renderEssays() {
     el.addEventListener("click", () => openEssay(Number(el.dataset.openEssay)));
   });
   if (isAdmin) {
-    document.getElementById("new-essay-btn")?.addEventListener("click", () => openEditor());
+    document.getElementById("new-essay-btn")?.addEventListener("click", () => {
+      window.location.href = "writer.html";
+    });
     listEl.querySelectorAll("[data-edit-essay]").forEach(btn => {
-      btn.addEventListener("click", e => { e.stopPropagation(); openEditor(Number(btn.dataset.editEssay)); });
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        window.location.href = `writer.html?edit=${btn.dataset.editEssay}`;
+      });
     });
     listEl.querySelectorAll("[data-delete-essay]").forEach(btn => {
       btn.addEventListener("click", e => {
