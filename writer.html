@@ -182,12 +182,10 @@
       a.click();
     });
 
-    document.getElementById("publish-btn").addEventListener("click", () => {
+    document.getElementById("publish-btn").addEventListener("click", async () => {
       const title = titleEl.value.trim();
       if (!title) return alert("Please enter an essay title.");
       const text = editor.innerText.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      const mins = Math.max(1, Math.ceil(words / 200));
       const paragraphs = Array.from(editor.children).map(el => el.outerHTML).filter(Boolean);
       const essays = JSON.parse(localStorage.getItem("nihrantz_essays") || "[]");
       const updatedEssay = {
@@ -208,7 +206,32 @@
       }
       localStorage.setItem("nihrantz_essays", JSON.stringify(essays));
       localStorage.removeItem("nihrantz_draft");
-      alert(editId ? "Essay updated! Returning to homepage." : "Published to your blog! Returning to homepage.");
+
+      // Push essays.json to GitHub
+      let token = localStorage.getItem("nihrantz_gh_token");
+      if (!token) {
+        token = prompt("Enter your GitHub Personal Access Token (saved once for auto-push):");
+        if (token) localStorage.setItem("nihrantz_gh_token", token.trim());
+      }
+      if (token) {
+        try {
+          const api = "https://api.github.com/repos/NihrantzBunreth/nihrantz-thought/contents/essays.json";
+          const getRes = await fetch(api, { headers: { Authorization: `Bearer ${token}` } });
+          const sha = getRes.ok ? (await getRes.json()).sha : undefined;
+          const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(essays, null, 2))));
+          const putRes = await fetch(api, {
+            method: "PUT",
+            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ message: `Publish: ${title}`, content: b64, sha })
+          });
+          if (!putRes.ok) throw new Error("GitHub push failed");
+          alert("Published & pushed to GitHub!");
+        } catch (err) {
+          alert("Saved locally, but GitHub push failed. Check your token.");
+        }
+      } else {
+        alert("Saved locally! Returning to homepage.");
+      }
       window.location.href = "index.html";
     });
 
