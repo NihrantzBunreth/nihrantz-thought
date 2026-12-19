@@ -51,6 +51,9 @@ const progressBar = document.getElementById("reading-progress");
 const themeToggle = document.getElementById("theme-toggle");
 const heroTitle = document.getElementById("hero-title");
 
+const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+const ADMIN_EMAIL = "nihrantz@gmail.com";
+
 let essaysData = JSON.parse(localStorage.getItem("nihrantz_essays")) || ESSAYS;
 let isAdmin = sessionStorage.getItem("nihrantz_admin") === "true";
 let currentCategory = "All";
@@ -228,6 +231,25 @@ function openEditor(id = null) {
   adminModal.classList.remove("hidden");
 }
 
+function parseJwt(token) {
+  const base64Url = token.split(".")[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(decodeURIComponent(atob(base64).split("").map(c =>
+    "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
+  ).join("")));
+}
+
+function handleGoogleCredential(response) {
+  const payload = parseJwt(response.credential);
+  if (payload.email && payload.email.toLowerCase() === ADMIN_EMAIL) {
+    isAdmin = true;
+    sessionStorage.setItem("nihrantz_admin", "true");
+    renderEssays(currentCategory);
+  } else {
+    alert(`Unauthorized account (${payload.email}). Admin access is restricted to ${ADMIN_EMAIL}.`);
+  }
+}
+
 document.getElementById("admin-toggle").addEventListener("click", () => {
   if (isAdmin) {
     isAdmin = false;
@@ -235,19 +257,14 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
     renderEssays(currentCategory);
     return;
   }
-  const email = prompt("Enter Admin Email:");
-  if (email === null) return;
-  if (email.trim().toLowerCase() !== "nihrantz@gmail.com") {
-    alert("Unauthorized email. Admin access is restricted to nihrantz@gmail.com.");
-    return;
-  }
-  const pass = prompt("Enter Admin Passphrase:");
-  if (pass === "nihrantz2026") {
-    isAdmin = true;
-    sessionStorage.setItem("nihrantz_admin", "true");
-    renderEssays(currentCategory);
-  } else if (pass !== null) {
-    alert("Incorrect passphrase.");
+  if (window.google?.accounts?.id && !GOOGLE_CLIENT_ID.startsWith("YOUR_GOOGLE_CLIENT_ID")) {
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleCredential
+    });
+    google.accounts.id.prompt();
+  } else {
+    alert("Google Sign-In is ready—paste your Google Cloud OAuth Client ID into GOOGLE_CLIENT_ID in app.js.");
   }
 });
 
