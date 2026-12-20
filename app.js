@@ -76,7 +76,7 @@ const ESSAYS = [
   }
 ];
 
-const ADMIN_EMAIL = "nihrantz@gmail.com";
+const ADMIN_EMAIL = "nihrantz";
 const THEMES = ["parchment", "sepia", "dark"];
 let essaysData = JSON.parse(localStorage.getItem("nihrantz_essays")) || ESSAYS;
 let bookmarks = JSON.parse(localStorage.getItem("nihrantz_bookmarks") || "[]");
@@ -403,10 +403,10 @@ document.getElementById("admin-toggle").addEventListener("click", () => {
     renderEssays();
     return;
   }
-  const email = prompt("Enter Admin Email:");
-  if (!email || email.trim().toLowerCase() !== ADMIN_EMAIL) return alert("Unauthorized email.");
-  const pass = prompt("Enter Admin Passphrase:");
-  if (pass === "nihrantz2026") {
+  const email = prompt("Enter Admin Username:");
+  if (!email || email.trim().toLowerCase() !== ADMIN_EMAIL) return alert("Unauthorized username.");
+  const pass = prompt("Enter Admin Password:");
+  if (pass === "Nihrantz12345") {
     isAdmin = true;
     localStorage.setItem("nihrantz_admin", "true");
     renderEssays();
